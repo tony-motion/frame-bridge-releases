@@ -1,26 +1,28 @@
 {
-  "version": "0.3.2",
-  "build": "20261201.1141-0e6c1ae",
+  "version": "0.3.3",
+  "build": "20261201.1456-1f208a2",
   "shellVersion": "1.0.0",
   "notes": [
-    "Fixed: After Effects crashed on a frame with a very detailed vector (over 10,000 outline pieces). Layers with more than 2,000 outline pieces now arrive as Figma-rendered images, with a note. 0.3.1 had let them through.",
-    "Fixed: images inside a clipping frame (which becomes a precomp) never reached After Effects, so their layers were missing (Frame 5 and Frame 6 of the Jeep file).",
-    "Fixed: letter spacing from Figma was refused by After Effects when it wasn't a whole number (“126.85 is not an integer”), so that text was narrower and shifted. It's now rounded to the nearest whole unit, which is less than a hundredth of a pixel per letter.",
-    "Fixed: a space at the start of a line after Shift+Return, which Figma doesn't draw, pushed that line right in After Effects (the Grand Caravan checklist). Such spaces are now left out.",
-    "Symbols (✓ ★ → and the like) now always arrive as Figma's own shapes, exactly as Figma draws them, whatever the font. Each is a “(Figma shape)” layer on top of the text, parented to it; the character stays in the text, hidden, with Figma's spacing.",
-    "If Figma can't provide a symbol's shape, the report now says so and why, instead of falling back silently."
+    "Superscripts and subscripts now match Figma's size and height exactly. Frame Bridge measures how Figma draws each one and gives After Effects that size and Baseline Shift, instead of using After Effects' own superscript, which drew them differently. Digits switch to the font's real ¹ ² ³ when they look identical in Figma.",
+    "New position check: after building each text layer, After Effects compares where it drew the letters with where Figma drew them. If only the position is off, the layer is moved onto Figma's letters. If the size is off too, you get a warning saying by how many pixels, and the exact numbers go in the report.",
+    "Bulleted and numbered lists now arrive as live, editable text. Each item has Figma's indent, and the bullets or numbers are Figma's own shapes on top, parented to the text (After Effects text has no lists). If After Effects can't start every line within 1 px of Figma's, the list arrives as Figma's letter shapes instead, as before, and the report says why.",
+    "Fixed: the ✓ in the Grand Caravan checklist still arrived in a symbol font, because Figma's SVG export leaves out a symbol it borrows from another font (“Figma's drawing of it was empty”). Frame Bridge now also takes the ✓ from Figma's fill outline, the shapes Figma actually draws, in two different ways. The report says which way worked, or exactly what each found.",
+    "Fixed: a lone word in a tight text box, like the “,” in “$3,000”, could vanish in After Effects and jump up the comp. After Effects hides a word that's a hair too wide for its box, and then had no line to line up. A single word on one line is now point text, a box is widened if After Effects still won't show a word, and a box with nothing drawn keeps its top-left corner on Figma's.",
+    "Fixed: text pasted from a Windows app could get an extra blank line in After Effects (Windows ends lines with two characters). It's now one line break, as in Figma.",
+    "Test frames: the bulleted list is now “Bulleted list (live)”, and there are two new items, “Numbered list, nested (live)” and “Pasted Windows line breaks”. Re-create the test frames to get them."
   ],
   "testFocus": [
-    "Send the 17-frame Jeep file again: After Effects shouldn't crash, all 17 frames should be listed, and Frame 5 and Frame 6 should have their photos.",
-    "Grand Caravan: each ✓ should be a “✓ (Figma shape)” layer that matches Figma exactly, and every checklist line should start where Figma has it.",
-    "CH2 to CH5: no “didn't accept some styling” warnings, and the spaced-out text should match Figma's width.",
-    "Re-create the test frames and send the text frame: “✓ ★ in the text font” and “Checkmarks and symbols” should show every symbol, as shapes.",
-    "Send the report and diagnostics whatever happens."
+    "Grand Caravan: each ✓ should now be a “✓ (Figma shape)” layer matching Figma exactly. If not, the report's technical details say what each of the three ways found.",
+    "Jeep Wrangler (and Frame 5/6): the comma in “$3,000” should show, in place, with no “wraps onto a different number of lines” warning.",
+    "Re-create the test frames and send the text frame. “Bulleted list (live)” and “Numbered list, nested (live)” should be live text with a “Bullets (Figma shape)” or “Numbers (Figma shape)” layer on top, lined up with the Figma Reference.",
+    "Set the superscripts by hand on “Superscript: set ² by hand” and send again: the raised characters should sit exactly on the Figma Reference.",
+    "Jeep file: the % in “3.99%” should be raised to exactly Figma's size and height.",
+    "Look out for “This text doesn't line up exactly with Figma” warnings, and send the report and diagnostics whatever happens: the report now holds the exact numbers for any text that's off."
   ],
   "package": {
-    "url": "https://github.com/tony-motion/frame-bridge-releases/releases/download/v0.3.2/frame-bridge-0.3.2.zip",
-    "sha256": "86b293e94fa3a7bc18635cc0f2ffb78443f498f84508f1261afabb8a336bb4de",
-    "size": 132571
+    "url": "https://github.com/tony-motion/frame-bridge-releases/releases/download/v0.3.3/frame-bridge-0.3.3.zip",
+    "sha256": "40088463084aa8a5f05d795ff674c895990b6c52e6589efc6c59712ae71897d3",
+    "size": 140285
   },
-  "signature": "KS9Pa9Kc0eHvV1OWM5VNEehWiHqLZQBKg1NUYk/6LxtX65OUtnlNhUnwcM8mW/UChEFfjr7prK1anFH7dqCxCQ=="
+  "signature": "790N8puCtqK2HMterEpi4prFlKfvc2EZbsFqdPUc0w44sLlwXE3cvru31xxmxcHZ0XPCtsodxhxPDcESytv6Bw=="
 }
