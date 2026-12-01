@@ -1,22 +1,30 @@
 {
-  "version": "0.3.0",
-  "build": "20261113.2127-208e3bc",
+  "version": "0.3.1",
+  "build": "20261201.1039-abb73aa",
   "shellVersion": "1.0.0",
   "notes": [
-    "Milestone 3: text arrives as live, editable After Effects text: fonts, sizes, colours and tracking (several in one layer), alignment, text-box width, line breaks, line height and paragraph spacing, upper case and small caps, superscript and subscript.",
-    "Line breaks and baselines come from Figma's own layout. If After Effects would break a line differently, Frame Bridge widens the box slightly or adds Figma's line breaks, and the report says so.",
-    "Fonts are checked with After Effects before every send. If one is missing, choose Cancel export, Recheck fonts, or Use Figma shapes (Figma's letter shapes with a switched-off live-text copy underneath). Frame Bridge never swaps in a different font.",
-    "Underlined, struck-through and list text arrives as Figma shapes with a live copy underneath. Text with a stroke, gradient or ellipsis stays an image.",
-    "Create test frames adds a Test text frame. Re-create the test frames to get it. Testing steps: docs/TESTING-M3.md."
+    "Upper case text now arrives as capitals typed into the text. After Effects drew small caps (or the wrong size of capitals) when its All Caps setting was made by a script.",
+    "Superscript and subscript: After Effects drew a superscript (the % in “3.99%”) as a subscript. Frame Bridge now checks which setting really raises or lowers text by trying each on a scratch text layer, and does the same for small caps. The result is saved in the diagnostics.",
+    "Symbols the text's font doesn't have, like a ✓ typed in Gotham, now arrive as Figma's own shapes, exactly as Figma draws them. Figma quietly borrows another font for them; After Effects drew nothing. The shape sits on top of the text and is parented to it, the character is hidden in the text so the words after it stay in place, and the report says so. Symbols the font does have stay live text.",
+    "Text that arrives as an image (a shadow, a gradient, or inside a flattened group or frame) now has a switched-off live-text copy underneath, named “(live text)”, like text sent as Figma shapes.",
+    "Switched-off live-text copies no longer warn about stand-in fonts.",
+    "Fixed: a missing image made After Effects give up on the whole comp. Now only that layer is missing, the frame shows as Incomplete, and the report says which layer.",
+    "Very large original images (over 40 MB) arrive as Figma's render at the comp's resolution, because sending them could fail silently. Images that still can't be sent are named in the report.",
+    "Fixed: a frame whose data didn't pass the Receiver's checks disappeared from the results. It's now listed as Failed with the reason. Layers with more than 10,000 outline pieces are now accepted.",
+    "Text sent as Figma shapes now uses Figma's own fill outline when it's one colour, so underlines and list bullets come across.",
+    "When After Effects refuses some text styling, the saved report now says exactly which setting and why.",
+    "Test frames: Checkmarks and symbols uses a Mac symbol font for ✓ ✗ ★ →, and Font only Figma has uses a rarer Google font (Rubik Moonrocks) so the font card shows up. Re-create the test frames to get both."
   ],
   "testFocus": [
-    "Re-create the test frames and send them all. Try each button on the font card, then compare the Test text frame against the Figma Reference.",
-    "Send a real client frame with plenty of text and send the report and diagnostics file."
+    "Send the Jeep client file again: the headline and labels (THE ALL-NEW 2026, LEASE FOR, MONTHLY…) should be full capitals with Figma's spacing, the % raised, and Frame 5 and Frame 6 should build.",
+    "Send the Grand Caravan file again: each ✓ should be a “✓ (Figma shape)” layer matching Figma exactly, the list text after it in Figma's place, and “Canada Value Package”, GET and $2,250 full-size capitals. Re-create the test frames for the new “Checkmarks typed in the text font” item.",
+    "Check that text inside images (shadowed groups, gradients) has a switched-off “(live text)” layer underneath.",
+    "Send the report and diagnostics file whatever happens: they now record exactly what AE refused."
   ],
   "package": {
-    "url": "https://github.com/tony-motion/frame-bridge-releases/releases/download/v0.3.0/frame-bridge-0.3.0.zip",
-    "sha256": "abcb4531b33a1bc773a76566476999efd72a2a9938cf91828cbf9557db145034",
-    "size": 123422
+    "url": "https://github.com/tony-motion/frame-bridge-releases/releases/download/v0.3.1/frame-bridge-0.3.1.zip",
+    "sha256": "4b4b6199db0c24b68940cbcbcf902af10ea97e6a69c3c38d43792ab4886da524",
+    "size": 131127
   },
-  "signature": "bThJ1sqwoIgxBv26/u2CSIv8ez9SqRhGoo/bmlJ3VXtdhRsdK9ZT9Pc8A5MgGr1zkGEMIm5PioeL3k0wNTZcCw=="
+  "signature": "38r4mEbuKaBqXmXyXrZJwEvPgZUzZFoDHsXPDhjU0TmQPB/y0Z1UYjGOx4IZ4/W500XfXxvshVCEEHd04QzrCQ=="
 }
